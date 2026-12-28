@@ -1,14 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InmoCloud PRO - Plataforma Inmobiliaria Inteligente</title>
-    <!-- Tailwind CSS -->
+    <title>InmoCloud PRO - Demo Maxipública</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         .chat-scroll::-webkit-scrollbar { width: 6px; }
@@ -16,81 +13,57 @@
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
-
-    <!-- Header / Navbar -->
     <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center space-x-3">
                 <div class="bg-blue-600 p-2 rounded-lg text-white">
                     <i data-lucide="building-2" class="w-6 h-6"></i>
                 </div>
                 <div>
                     <h1 class="font-bold text-lg leading-none">InmoCloud <span class="text-blue-400">PRO</span></h1>
-                    <p class="text-xs text-slate-400">Real Estate Intelligence SaaS</p>
+                    <p class="text-xs text-slate-400" id="header-tenant-label">Demo · Maxipública</p>
                 </div>
             </div>
-            <div class="flex items-center space-x-4">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleArchModal(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                    <i data-lucide="cpu" class="w-3.5 h-3.5 text-blue-400"></i>
+                    Arquitectura
+                </button>
+                <span id="health-pill" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                     <span class="w-2 h-2 mr-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
-                    LangGraph API Connect
+                    API Ready
                 </span>
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
-        <!-- Left Column: Metrics & IPC Calculator -->
-        <div class="lg:col-span-2 space-x-0 space-y-8">
-            
-            <!-- Cards KPI -->
+        <div class="lg:col-span-2 space-y-8">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="text-xs font-semibold text-slate-500 uppercase">Precio Promedio m²</p>
-                            <h3 class="text-2xl font-bold text-slate-900 mt-1">USD 2,150</h3>
-                        </div>
-                        <div class="p-2 bg-blue-50 text-blue-600 rounded-lg"><i data-lucide="trending-up" class="w-5 h-5"></i></div>
-                    </div>
+                    <p class="text-xs font-semibold text-slate-500 uppercase">Precio Promedio m²</p>
+                    <h3 class="text-2xl font-bold text-slate-900 mt-1">USD 2,150</h3>
                     <span class="text-xs text-emerald-600 font-medium mt-2 inline-block">↑ +1.8% este mes</span>
                 </div>
-
                 <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="text-xs font-semibold text-slate-500 uppercase">Alquiler Promedio</p>
-                            <h3 class="text-2xl font-bold text-slate-900 mt-1">$ 450.000</h3>
-                        </div>
-                        <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg"><i data-lucide="home" class="w-5 h-5"></i></div>
-                    </div>
+                    <p class="text-xs font-semibold text-slate-500 uppercase">Alquiler Promedio</p>
+                    <h3 class="text-2xl font-bold text-slate-900 mt-1">$ 450.000</h3>
                     <span class="text-xs text-slate-500 font-medium mt-2 inline-block">Ajuste semestral ICL/IPC</span>
                 </div>
-
                 <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="text-xs font-semibold text-slate-500 uppercase">Leads Calificados</p>
-                            <h3 class="text-2xl font-bold text-slate-900 mt-1" id="lead-count">Activo</h3>
-                        </div>
-                        <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg"><i data-lucide="users" class="w-5 h-5"></i></div>
-                    </div>
-                    <span class="text-xs text-emerald-600 font-medium mt-2 inline-block">Procesado por LangGraph</span>
+                    <p class="text-xs font-semibold text-slate-500 uppercase">Última Latencia</p>
+                    <h3 class="text-2xl font-bold text-slate-900 mt-1" id="kpi-latency">-</h3>
+                    <span class="text-xs text-slate-500 font-medium mt-2 inline-block" id="kpi-latency-sub">Sin consultas aún</span>
                 </div>
             </div>
 
-            <!-- Chart Section -->
             <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
                 <h3 class="font-bold text-slate-900 text-lg mb-4 flex items-center gap-2">
                     <i data-lucide="line-chart" class="w-5 h-5 text-blue-600"></i> Evolución de Mercado (USD/m²)
                 </h3>
-                <div class="h-64">
-                    <canvas id="marketChart"></canvas>
-                </div>
+                <div class="h-64"><canvas id="marketChart"></canvas></div>
             </div>
 
-            <!-- IPC Calculator Widget -->
             <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
                 <h3 class="font-bold text-slate-900 text-lg mb-4 flex items-center gap-2">
                     <i data-lucide="calculator" class="w-5 h-5 text-indigo-600"></i> Calculadora de Ajuste de Alquiler (IPC)
@@ -98,11 +71,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Monto Inicial ($)</label>
-                        <input type="number" id="ipc-monto" value="300000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <input type="number" id="ipc-monto" value="300000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Inflación Acumulada (%)</label>
-                        <input type="number" id="ipc-tasa" value="25.4" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <input type="number" id="ipc-tasa" value="25.4" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
                     </div>
                     <div class="flex items-end">
                         <button onclick="calcularIPC()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium py-2 px-4 rounded-lg text-sm transition">Calcular</button>
@@ -110,227 +83,188 @@
                 </div>
                 <div id="ipc-resultado" class="mt-4 p-3 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-700 hidden"></div>
             </div>
-
         </div>
 
-        <!-- Right Column: Interactive LangGraph Chat Agent -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col h-[650px]">
-            
-            <!-- Chat Header -->
-            <div class="p-4 border-b border-slate-100 bg-slate-900 text-white rounded-t-xl flex items-center justify-between">
-                <div class="flex items-center space-x-3">
-                    <div class="relative">
-                        <div class="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center font-bold text-sm">IA</div>
-                        <span class="bottom-0 right-0 absolute w-2.5 h-2.5 bg-emerald-500 border-2 border-slate-900 rounded-full"></span>
-                    </div>
-                    <div>
-                        <h3 class="font-semibold text-sm">Asistente Inmobiliario</h3>
-                        <p class="text-xs text-slate-400">Powered by LangGraph & Ollama</p>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col h-[680px]">
+            <div class="p-4 border-b border-slate-100 bg-slate-900 text-white rounded-t-xl flex items-center justify-between gap-2">
+                <div class="flex items-center space-x-3 min-w-0">
+                    <div class="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center font-bold text-sm shrink-0">IA</div>
+                    <div class="truncate">
+                        <h3 class="font-semibold text-sm truncate">Asistente Inmobiliario</h3>
+                        <p class="text-xs text-slate-400 truncate" id="model-subtitle">qwen2.5:0.5b · Ollama</p>
                     </div>
                 </div>
-                <button onclick="limpiarChat()" class="text-slate-400 hover:text-white transition" title="Reiniciar conversación">
+                <button onclick="limpiarChat()" class="text-slate-400 hover:text-white transition shrink-0" title="Reiniciar conversación">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <!-- Quick Suggestions -->
-            <div class="p-2 border-b border-slate-100 bg-slate-50 flex gap-2 overflow-x-auto text-xs">
+            <div class="px-3 py-2 border-b border-slate-100 bg-slate-50 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center gap-1.5 text-slate-600">
+                    <span class="font-semibold shrink-0">Tenant:</span>
+                    <select id="tenant-select" onchange="onTenantChange()" class="w-full bg-white border border-slate-200 rounded px-2 py-1 text-slate-800">
+                        <option value="maxipublica" selected>Maxipública</option>
+                        <option value="altovalle">Alto Valle Prop</option>
+                    </select>
+                </label>
+                <label class="flex items-center gap-1.5 text-slate-600">
+                    <span class="font-semibold shrink-0">API:</span>
+                    <input id="api-base" type="text" onchange="checkHealth()" class="w-full bg-white border border-slate-200 rounded px-2 py-1 text-slate-800">
+                </label>
+            </div>
+
+            <div class="p-2 border-b border-slate-100 bg-slate-50/60 flex gap-2 overflow-x-auto text-xs">
                 <button onclick="enviarMensajeRapido('Busco 2 ambientes en Palermo hasta USD 120000')" class="whitespace-nowrap bg-white border border-slate-200 hover:border-blue-400 px-2.5 py-1 rounded-full text-slate-600 transition">🔍 Palermo USD 120k</button>
                 <button onclick="enviarMensajeRapido('Busco casa en Belgrano hasta USD 250000')" class="whitespace-nowrap bg-white border border-slate-200 hover:border-blue-400 px-2.5 py-1 rounded-full text-slate-600 transition">🏡 Belgrano USD 250k</button>
             </div>
 
-            <!-- Chat Messages Container -->
             <div id="chat-box" class="flex-1 p-4 overflow-y-auto space-y-4 chat-scroll">
                 <div class="flex items-start gap-2.5">
                     <div class="w-7 h-7 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold shrink-0">IA</div>
                     <div class="bg-slate-100 text-slate-800 text-sm p-3 rounded-2xl rounded-tl-none max-w-[85%]">
-                        ¡Hola! 👋 Soy tu Asistente Inmobiliario Virtual. Indicame qué zona buscas y tu presupuesto máximo en USD para consultar el inventario.
+                        ¡Hola! Soy el asistente de <strong>Maxipública</strong>. Indicame zona, dormitorios o presupuesto y te muestro opciones con tiempos de respuesta.
                     </div>
                 </div>
             </div>
 
-            <!-- Chat Input Form -->
             <form id="chat-form" onsubmit="handleSend(event)" class="p-3 border-t border-slate-100 bg-white rounded-b-xl flex gap-2">
                 <input type="text" id="user-input" placeholder="Escribe tu consulta..." class="flex-1 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <button type="submit" id="send-btn" class="bg-blue-600 hover:bg-blue-700 text-white p-2.5 rounded-lg transition flex items-center justify-center">
                     <i data-lucide="send" class="w-4 h-4"></i>
                 </button>
             </form>
-
         </div>
-
     </main>
 
-    <!-- Footer -->
+    <div id="arch-modal" class="fixed inset-0 bg-slate-950/60 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white max-w-2xl w-full rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <h2 class="font-bold text-sm flex items-center gap-2">
+                    <i data-lucide="cpu" class="w-4 h-4 text-blue-400"></i> Arquitectura & Estado en Vivo
+                </h2>
+                <button onclick="toggleArchModal(false)" class="text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-sm">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong>1. UI</strong><br>index.html</div>
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong>2. API</strong><br>FastAPI /api/demo/chat</div>
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong>3. RAG</strong><br>propiedades.json</div>
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong>4. LLM</strong><br>Ollama local</div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-500">Respuesta de GET /api/health</span>
+                    <button onclick="checkHealth()" class="text-xs bg-slate-900 text-white px-3 py-1 rounded-lg">Refrescar</button>
+                </div>
+                <pre id="health-json" class="p-3 rounded-xl bg-slate-950 text-emerald-300 text-xs overflow-auto max-h-64">Cargando...</pre>
+            </div>
+        </div>
+    </div>
+
     <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
-        © 2026 InmoCloud PRO. Powered by FastAPI, LangGraph & Ollama.
+        © 2026 InmoCloud PRO · Demo Maxipública · FastAPI + Ollama
     </footer>
 
-    <!-- Logic Script -->
     <script>
-        // Inicializar Iconos
         lucide.createIcons();
-
-        // -------------------------------------------------------------
-        // CONFIGURACIÓN API - TU TÚNEL ACTIVO DE CLOUDFLARE
-        // -------------------------------------------------------------
-        const BACKEND_URL = "https://spring-eternal-sat-beside.trycloudflare.com/chat";
-
-        // Obtener o crear un thread_id único de sesión para persistencia en SQLite
-        let threadId = localStorage.getItem("chat_thread_id");
-        if (!threadId) {
-            threadId = "user_" + Math.random().toString(36).substring(2, 9);
-            localStorage.setItem("chat_thread_id", threadId);
-        }
-
-        // -------------------------------------------------------------
-        // LÓGICA DEL CHAT
-        // -------------------------------------------------------------
+        const apiInput = document.getElementById("api-base");
+        const tenantSelect = document.getElementById("tenant-select");
+        apiInput.value = window.location.origin.startsWith("http") ? window.location.origin : "http://localhost:8000";
+        let threadId = localStorage.getItem("chat_thread_id") || ("mp_" + Math.random().toString(36).substring(2, 9));
+        localStorage.setItem("chat_thread_id", threadId);
         const chatBox = document.getElementById("chat-box");
         const userInput = document.getElementById("user-input");
         const sendBtn = document.getElementById("send-btn");
-
-        function appendMessage(sender, text) {
-            const div = document.createElement("div");
-            div.className = "flex items-start gap-2.5 " + (sender === "user" ? "justify-end" : "");
-
-            if (sender === "user") {
-                div.innerHTML = `
-                    <div class="bg-blue-600 text-white text-sm p-3 rounded-2xl rounded-tr-none max-w-[85%]">
-                        ${text}
-                    </div>
-                `;
-            } else if (sender === "agent") {
-                div.innerHTML = `
-                    <div class="w-7 h-7 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold shrink-0">IA</div>
-                    <div class="bg-slate-100 text-slate-800 text-sm p-3 rounded-2xl rounded-tl-none max-w-[85%] whitespace-pre-line">
-                        ${text}
-                    </div>
-                `;
-            } else {
-                div.innerHTML = `
-                    <div class="w-full text-center py-2 text-xs text-rose-500 bg-rose-50 border border-rose-200 rounded-lg">
-                        ${text}
-                    </div>
-                `;
-            }
-
-            chatBox.appendChild(div);
-            chatBox.scrollTop = chatBox.scrollHeight;
+        function getBaseUrl() { return apiInput.value.trim().replace(/\/+$/, ""); }
+        function onTenantChange() { document.getElementById("header-tenant-label").textContent = `Demo · ${tenantSelect.options[tenantSelect.selectedIndex].text}`; }
+        function toggleArchModal(open) {
+            const el = document.getElementById("arch-modal");
+            el.classList.toggle("hidden", !open); el.classList.toggle("flex", open);
+            if (open) checkHealth();
         }
-
-        async function handleSend(e) {
-            e.preventDefault();
-            const text = userInput.value.trim();
-            if (!text) return;
-
-            userInput.value = "";
-            appendMessage("user", text);
-            userInput.disabled = true;
-            sendBtn.disabled = true;
-
-            // Indicador de escribiendo...
-            const loadingDiv = document.createElement("div");
-            loadingDiv.id = "loading-bubble";
-            loadingDiv.className = "flex items-start gap-2.5";
-            loadingDiv.innerHTML = `
-                <div class="w-7 h-7 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold shrink-0">IA</div>
-                <div class="bg-slate-100 text-slate-500 text-sm p-3 rounded-2xl rounded-tl-none flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce"></span>
-                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce [animation-delay:0.2s]"></span>
-                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce [animation-delay:0.4s]"></span>
-                </div>
-            `;
-            chatBox.appendChild(loadingDiv);
-            chatBox.scrollTop = chatBox.scrollHeight;
-
+        async function checkHealth() {
+            const pill = document.getElementById("health-pill"), pre = document.getElementById("health-json");
             try {
-                const response = await fetch(BACKEND_URL, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "bypass-tunnel-reminder": "true"
-                    },
-                    body: JSON.stringify({
-                        thread_id: threadId,
-                        message: text
-                    })
-                });
-
-                document.getElementById("loading-bubble")?.remove();
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
+                const r = await fetch(`${getBaseUrl()}/api/health`);
+                const data = await r.json();
+                pre.textContent = JSON.stringify(data, null, 2);
+                const ok = Boolean(data.ollama_reachable);
+                pill.className = ok
+                    ? "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                    : "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-500/20";
+                pill.innerHTML = `<span class="w-2 h-2 mr-1.5 rounded-full ${ok ? "bg-emerald-400" : "bg-amber-400"}"></span>${ok ? "Ollama OK" : "Ollama OFF"} · ${data.properties_loaded ?? 0} props`;
+                if (data.model) document.getElementById("model-subtitle").textContent = `${data.model} · Ollama`;
+            } catch (err) { pre.textContent = String(err); pill.textContent = "API Offline"; }
+        }
+        function appendMessage(sender, text, meta = null) {
+            const wrap = document.createElement("div");
+            if (sender === "user") {
+                wrap.className = "flex items-start gap-2.5 justify-end";
+                const b = document.createElement("div"); b.className = "bg-blue-600 text-white text-sm p-3 rounded-2xl rounded-tr-none max-w-[85%]"; b.textContent = text; wrap.appendChild(b);
+            } else if (sender === "agent") {
+                wrap.className = "flex items-start gap-2.5";
+                const av = document.createElement("div"); av.className = "w-7 h-7 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold shrink-0"; av.textContent = "IA";
+                const col = document.createElement("div"); col.className = "max-w-[88%] space-y-1";
+                const b = document.createElement("div"); b.className = "bg-slate-100 text-slate-800 text-sm p-3 rounded-2xl rounded-tl-none whitespace-pre-line"; b.textContent = text; col.appendChild(b);
+                if (meta) {
+                    const t = meta.timings_ms || {};
+                    const tm = document.createElement("div"); tm.className = "text-[11px] text-slate-500 px-1 flex flex-wrap gap-2";
+                    tm.textContent = `ret: ${t.retrieval ?? "-"} ms · llm: ${t.llm ?? "-"} ms · total: ${t.total ?? "-"} ms · hdr: ${meta.hdrMs ?? "-"} ms`;
+                    col.appendChild(tm);
                 }
-
-                const data = await response.json();
-                appendMessage("agent", data.response);
-
-            } catch (error) {
-                console.error("Error al conectar con la API:", error);
-                document.getElementById("loading-bubble")?.remove();
-                appendMessage("system", "⚠️ Error de conexión con la API de LangGraph. Revisa que server.py y cloudflared estén activos.");
-            } finally {
-                userInput.disabled = false;
-                sendBtn.disabled = false;
-                userInput.focus();
+                wrap.appendChild(av); wrap.appendChild(col);
+            } else {
+                wrap.className = "w-full text-center py-2 text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg"; wrap.textContent = text;
             }
+            chatBox.appendChild(wrap); chatBox.scrollTop = chatBox.scrollHeight;
         }
-
-        function enviarMensajeRapido(msg) {
-            userInput.value = msg;
-            handleSend(new Event("submit"));
+        async function handleSend(e) {
+            e.preventDefault(); const text = userInput.value.trim(); if (!text) return;
+            userInput.value = ""; appendMessage("user", text); userInput.disabled = true; sendBtn.disabled = true;
+            const ld = document.createElement("div"); ld.id = "loading-bubble"; ld.className = "flex items-start gap-2.5";
+            ld.innerHTML = `<div class="w-7 h-7 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-bold shrink-0">IA</div><div class="bg-slate-100 text-slate-500 text-sm p-3 rounded-2xl rounded-tl-none">Consultando modelo...</div>`;
+            chatBox.appendChild(ld); chatBox.scrollTop = chatBox.scrollHeight;
+            try {
+                const r = await fetch(`${getBaseUrl()}/api/demo/chat`, {
+                    method: "POST", headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ session_id: threadId, tenant_key: tenantSelect.value, message: text })
+                });
+                document.getElementById("loading-bubble")?.remove();
+                if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                const hdrMs = r.headers.get("X-Response-Time-Ms"), data = await r.json();
+                appendMessage("agent", data.reply ?? data.response ?? JSON.stringify(data), { ...data, hdrMs });
+                if (data.timings_ms?.total != null) {
+                    document.getElementById("kpi-latency").textContent = `${data.timings_ms.total} ms`;
+                    document.getElementById("kpi-latency-sub").textContent = `LLM ${data.timings_ms?.llm ?? "-"} ms · ${data.tenant_key || tenantSelect.value}`;
+                }
+            } catch (err) {
+                document.getElementById("loading-bubble")?.remove();
+                appendMessage("system", `Error al conectar con ${getBaseUrl()}/api/demo/chat: ${err.message}`);
+            } finally { userInput.disabled = false; sendBtn.disabled = false; userInput.focus(); }
         }
-
-        function limpiarChat() {
-            localStorage.removeItem("chat_thread_id");
-            location.reload();
-        }
-
-        // -------------------------------------------------------------
-        // CALCULADORA IPC
-        // -------------------------------------------------------------
+        function enviarMensajeRapido(msg) { userInput.value = msg; handleSend(new Event("submit")); }
+        function limpiarChat() { localStorage.removeItem("chat_thread_id"); location.reload(); }
         function calcularIPC() {
             const monto = parseFloat(document.getElementById("ipc-monto").value) || 0;
             const tasa = parseFloat(document.getElementById("ipc-tasa").value) || 0;
             const resBox = document.getElementById("ipc-resultado");
-
-            const resultado = monto * (1 + (tasa / 100));
-            resBox.innerText = `Nuevo Alquiler Estimado: $ ${resultado.toLocaleString('es-AR', {minimumFractionDigits: 2})}`;
+            resBox.textContent = `Nuevo Alquiler Estimado: $ ${(monto * (1 + (tasa / 100))).toLocaleString("es-AR", { minimumFractionDigits: 2 })}`;
             resBox.classList.remove("hidden");
         }
-
-        // -------------------------------------------------------------
-        // GRÁFICO MARKET CHART
-        // -------------------------------------------------------------
-        const ctx = document.getElementById('marketChart').getContext('2d');
+        const ctx = document.getElementById("marketChart").getContext("2d");
         new Chart(ctx, {
-            type: 'line',
+            type: "line",
             data: {
-                labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago'],
-                datasets: [{
-                    label: 'Palermo (USD/m²)',
-                    data: [2100, 2120, 2110, 2135, 2140, 2150, 2145, 2160],
-                    borderColor: '#2563eb',
-                    backgroundColor: 'rgba(37, 99, 235, 0.05)',
-                    fill: true,
-                    tension: 0.3
-                },
-                {
-                    label: 'Belgrano (USD/m²)',
-                    data: [1980, 2000, 2010, 2005, 2020, 2030, 2040, 2050],
-                    borderColor: '#6366f1',
-                    backgroundColor: 'transparent',
-                    tension: 0.3
-                }]
+                labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago"],
+                datasets: [
+                    { label: "Palermo (USD/m²)", data: [2100, 2120, 2110, 2135, 2140, 2150, 2145, 2160], borderColor: "#2563eb", backgroundColor: "rgba(37, 99, 235, 0.05)", fill: true, tension: 0.3 },
+                    { label: "Belgrano (USD/m²)", data: [1980, 2000, 2010, 2005, 2020, 2030, 2040, 2050], borderColor: "#6366f1", backgroundColor: "transparent", tension: 0.3 }
+                ]
             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { position: 'bottom' } },
-                scales: { y: { grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
-            }
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { y: { grid: { color: "#f1f5f9" } }, x: { grid: { display: false } } } }
         });
+        checkHealth();
     </script>
 </body>
 </html>

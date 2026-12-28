@@ -2,3 +2,6 @@
 venv/
 *.db
 __pycache__/
+.env
+agente_memoria.db-shm
+agente_memoria.db-wal

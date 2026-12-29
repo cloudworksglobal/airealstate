@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -228,7 +228,7 @@
             try {
                 const r = await fetch(`${getBaseUrl()}/api/demo/chat`, {
                     method: "POST", headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ session_id: threadId, tenant_key: tenantSelect.value, message: text })
+                    body: JSON.stringify({ session_id: threadId, tenant_key: tenantSelect.value, message: text, fast: true })
                 });
                 document.getElementById("loading-bubble")?.remove();
                 if (!r.ok) throw new Error(`HTTP ${r.status}`);

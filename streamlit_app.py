@@ -49,12 +49,12 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from langgraph.checkpoint.sqlite import SqliteSaver
 
 # ------------------------------------------------------------------
-# 1. HERRAMIENTAS DEL AGENTE (Consultas a Catálogo)
+# 1. HERRAMIENTAS DEL AGENTE (Consultas a CatÃ¡logo)
 # ------------------------------------------------------------------
 
 @tool
 def buscar_propiedades(zona: str, presupuesto_max: int) -> str:
-    """Consulta el inventario inmobiliario según zona y presupuesto máximo."""
+    """Consulta el inventario inmobiliario segÃºn zona y presupuesto mÃ¡ximo."""
     inventario = [
         {"id": 101, "titulo": "Dpto 2 amb muy luminoso", "zona": "Palermo", "precio": 110000, "ambientes": 2},
         {"id": 102, "titulo": "Casa con patio y cochera", "zona": "Belgrano", "precio": 240000, "ambientes": 4},
@@ -68,7 +68,7 @@ def buscar_propiedades(zona: str, presupuesto_max: int) -> str:
     ]
     
     if not resultados:
-        return "No hay propiedades que coincidan con esos criterios exactos en el catálogo."
+        return "No hay propiedades que coincidan con esos criterios exactos en el catÃ¡logo."
     
     return f"Inmuebles encontrados: {resultados}"
 
@@ -88,9 +88,9 @@ def chatbot_node(state: AgentState):
     system_prompt = SystemMessage(
         content=(
             "Sos un Agente Inmobiliario virtual para el sitio web de la empresa. "
-            "Atendé al usuario con amabilidad. Cuando tengas datos suficientes (zona y presupuesto), "
-            "ejecutá la herramienta 'buscar_propiedades' para mostrarle opciones del catálogo real. "
-            "Mantené tus respuestas breves y directas."
+            "AtendÃ© al usuario con amabilidad. Cuando tengas datos suficientes (zona y presupuesto), "
+            "ejecutÃ¡ la herramienta 'buscar_propiedades' para mostrarle opciones del catÃ¡logo real. "
+            "MantenÃ© tus respuestas breves y directas."
         )
     )
     messages = [system_prompt] + state["messages"]
@@ -107,7 +107,7 @@ workflow.add_conditional_edges("chatbot", tools_condition)
 workflow.add_edge("tools", "chatbot")
 
 # Configurar Persistencia SQLite
-conn = sqlite3.connect("agente_memoria.db", check_same_thread=False)
+conn = sqlite3.connect((("/tmp/agente_memoria.db") if __import__("os").getenv("VERCEL") else "agente_memoria.db"), check_same_thread=False)
 memory = SqliteSaver(conn)
 
 # Compilar App con Checkpointer de Memoria
@@ -117,12 +117,12 @@ app = workflow.compile(checkpointer=memory)
 # 3. INTERFAZ WEB / WIDGET EN STREAMLIT
 # ------------------------------------------------------------------
 
-st.set_page_config(page_title="Widget Inmobiliario IA", page_icon="🏢")
+st.set_page_config(page_title="Widget Inmobiliario IA", page_icon="ðŸ¢")
 
-st.title("🏢 Asistente Inmobiliario Inteligente")
+st.title("ðŸ¢ Asistente Inmobiliario Inteligente")
 st.caption("Agente local impulsado por LangGraph, Ollama y SQLite")
 
-# Identificador de Sesión (Thread ID) para la memoria por cliente
+# Identificador de SesiÃ³n (Thread ID) para la memoria por cliente
 if "thread_id" not in st.session_state:
     st.session_state["thread_id"] = "cliente_session_1"
 
@@ -135,7 +135,7 @@ if state_snapshot.values and "messages" in state_snapshot.values:
 else:
     messages = []
 
-# Renderizar el historial de conversación en pantalla
+# Renderizar el historial de conversaciÃ³n en pantalla
 for msg in messages:
     if isinstance(msg, HumanMessage):
         with st.chat_message("user"):
@@ -151,7 +151,7 @@ if prompt := st.chat_input("Escribe tu consulta (ej: Busco dpto en Palermo hasta
     with st.chat_message("user"):
         st.write(prompt)
 
-    # Invocación del agente
+    # InvocaciÃ³n del agente
     input_message = HumanMessage(content=prompt)
     output = app.invoke({"messages": [input_message]}, config=config)
 

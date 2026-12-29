@@ -44,28 +44,6 @@
     "precio": "USD 135.000"
   },
   {
-    "titulo": "Chacra productiva en Senillosa",
-    "tipo": "Chacra / Terreno",
-    "operacion": "Venta",
-    "ubicacion": "Ruta Nacional 22 km 1250, Senillosa",
-    "zona": "Senillosa",
-    "dormitorios": 1,
-    "ambientes": 2,
-    "metros": 30000.0,
-    "precio": "USD 65.000"
-  },
-  {
-    "titulo": "Lote en Loteo Privado Los Cerezos",
-    "tipo": "Terreno",
-    "operacion": "Venta",
-    "ubicacion": "Ruta 65 km 1195, Fernandez Oro",
-    "zona": "Fernandez Oro",
-    "dormitorios": 0,
-    "ambientes": 0,
-    "metros": 500.0,
-    "precio": "USD 22.000"
-  },
-  {
     "titulo": "Casa estilo campo en Allen",
     "tipo": "Casa",
     "operacion": "Venta",
@@ -88,17 +66,6 @@
     "precio": "USD 72.000"
   },
   {
-    "titulo": "Departamento centrico en Villa Regina",
-    "tipo": "Departamento",
-    "operacion": "Alquiler",
-    "ubicacion": "9 de Julio 120, Villa Regina",
-    "zona": "Villa Regina",
-    "dormitorios": 1,
-    "ambientes": 2,
-    "metros": 45.0,
-    "precio": "USD 250"
-  },
-  {
     "titulo": "Terreno en Cipolletti listo para construir",
     "tipo": "Terreno",
     "operacion": "Venta",
@@ -110,72 +77,6 @@
     "precio": "USD 55.000"
   },
   {
-    "titulo": "Casa con vista al rio Negro en Viedma",
-    "tipo": "Casa",
-    "operacion": "Venta",
-    "ubicacion": "Av. Francisco de Viedma 500, Viedma",
-    "zona": "Viedma",
-    "dormitorios": 4,
-    "ambientes": 5,
-    "metros": 220.0,
-    "precio": "USD 210.000"
-  },
-  {
-    "titulo": "Casa de montana en San Carlos de Bariloche",
-    "tipo": "Casa",
-    "operacion": "Venta",
-    "ubicacion": "Av. Pioneros km 8, Bariloche",
-    "zona": "Bariloche",
-    "dormitorios": 4,
-    "ambientes": 5,
-    "metros": 280.0,
-    "precio": "USD 390.000"
-  },
-  {
-    "titulo": "Cabana de alquiler temporario en Villa La Angostura",
-    "tipo": "Cabana",
-    "operacion": "Alquiler Temporario",
-    "ubicacion": "Costa del Correntoso s/n, Villa La Angostura",
-    "zona": "Villa La Angostura",
-    "dormitorios": 1,
-    "ambientes": 2,
-    "metros": 45.0,
-    "precio": "USD 220"
-  },
-  {
-    "titulo": "Departamento moderno en Palermo Soho",
-    "tipo": "Departamento",
-    "operacion": "Venta",
-    "ubicacion": "Thames 1740, Palermo, CABA",
-    "zona": "Palermo",
-    "dormitorios": 2,
-    "ambientes": 3,
-    "metros": 65.0,
-    "precio": "USD 155.000"
-  },
-  {
-    "titulo": "Casa chorizo reciclada en San Telmo",
-    "tipo": "Casa",
-    "operacion": "Venta",
-    "ubicacion": "Defensa 890, San Telmo, CABA",
-    "zona": "San Telmo",
-    "dormitorios": 3,
-    "ambientes": 4,
-    "metros": 160.0,
-    "precio": "USD 220.000"
-  },
-  {
-    "titulo": "Casa en country con piscina - Nordelta",
-    "tipo": "Casa",
-    "operacion": "Venta",
-    "ubicacion": "La Laguna, lote 42, Nordelta",
-    "zona": "Nordelta",
-    "dormitorios": 4,
-    "ambientes": 6,
-    "metros": 380.0,
-    "precio": "USD 750.000"
-  },
-  {
     "titulo": "Casa amplia en Villa Allende",
     "tipo": "Casa",
     "operacion": "Venta",
@@ -185,27 +86,5 @@
     "ambientes": 4,
     "metros": 200.0,
     "precio": "USD 145.000"
-  },
-  {
-    "titulo": "Casa con vinedo en Lujan de Cuyo",
-    "tipo": "Casa",
-    "operacion": "Venta",
-    "ubicacion": "Ruta Provincial 15 km 6, Lujan de Cuyo, Mendoza",
-    "zona": "Mendoza",
-    "dormitorios": 3,
-    "ambientes": 5,
-    "metros": 240.0,
-    "precio": "USD 680.000"
-  },
-  {
-    "titulo": "Departamento frente al mar en Playa Grande",
-    "tipo": "Departamento",
-    "operacion": "Venta",
-    "ubicacion": "Av. Felix U. Camet 2310, Mar del Plata",
-    "zona": "Mar del Plata",
-    "dormitorios": 2,
-    "ambientes": 3,
-    "metros": 82.0,
-    "precio": "USD 185.000"
   }
 ]
